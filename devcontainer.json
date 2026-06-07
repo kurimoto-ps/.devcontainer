@@ -1,0 +1,33 @@
+{
+  "name": "zephyr-dev",
+
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  "overrideCommand": true,
+
+  "workspaceFolder": "/workdir",
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workdir,type=bind",
+
+  "runArgs": [
+    "--privileged",
+    "-v",
+    "/dev:/dev",
+    "-v",
+    "${localEnv:HOME}/STMicroelectronics:/home/user/STMicroelectronics"
+  ],
+
+  "containerUser": "user",
+  "remoteUser": "user",
+
+  "settings": {
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "terminal.integrated.profiles.linux": {
+      "bash": {
+        "path": "/bin/bash"
+      }
+    }
+  }
+}
